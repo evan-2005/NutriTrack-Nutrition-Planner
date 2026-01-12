@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Import statements for JavaFX layout, controls, and text -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Root container for About page -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.AboutController"
+      spacing="20" stylesheets="@styles.css" prefWidth="800" prefHeight="600">
+
+    <!-- Page padding -->
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Header section -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Label text="About NutriTrack" styleClass="page-title">
+            <font><Font name="System Bold" size="24"/></font>
+        </Label>
+    </HBox>
+
+    <!-- Divider below header -->
+    <Separator/>
+
+    <!-- Scrollable content area -->
+    <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true">
+        <VBox spacing="25" style="-fx-padding: 10;">
+
+            <!-- Application information card -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="NutriTrack - Your Personal Nutrition Assistant" styleClass="section-title">
+                    <font><Font name="System Bold" size="18"/></font>
+                </Label>
+
+                <!-- Application version -->
+                <Label text="Version 1.0.0" style="-fx-text-fill: #7f8c8d;"/>
+
+                <!-- Application description -->
+                <Label wrapText="true" text="NutriTrack is a comprehensive nutrition tracking application designed to help you achieve your health and fitness goals. Track your meals, monitor your nutrition intake, and get personalized insights about your eating habits."
+                       style="-fx-font-size: 13px; -fx-line-spacing: 1.5;"/>
+            </VBox>
+
+            <!-- Features overview card -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Key Features" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- List of key features -->
+                <VBox spacing="10">
+                    <Label text="Dashboard Overview" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="View your daily nutrition summary at a glance with progress bars showing how close you are to your goals."
+                           style="-fx-font-size: 12px; -fx-text-fill: #555; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Meal Tracking" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Log your meals quickly and easily. Search from our extensive food database or add custom foods."
+                           style="-fx-font-size: 12px; -fx-text-fill: #555; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Food Database" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Access a comprehensive database of foods with detailed nutritional information. Add, edit, or delete custom foods."
+                           style="-fx-font-size: 12px; -fx-text-fill: #555; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Goal Setting" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Set personalized nutrition goals for calories, protein, carbs, and fats based on your fitness objectives."
+                           style="-fx-font-size: 12px; -fx-text-fill: #555; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Statistics and Analytics" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Visualize your nutrition data over time with interactive charts. Track trends and patterns in your eating habits."
+                           style="-fx-font-size: 12px; -fx-text-fill: #555; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Weight Forecasting" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Get science-based predictions about your weight trajectory. Calculate BMI, TDEE, and time to reach your goal weight."
+                           style="-fx-font-size: 12px; -fx-text-fill: #555; -fx-padding: 0 0 0 20;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Technology stack card -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Technology Stack" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- Technologies used -->
+                <VBox spacing="8">
+                    <Label text="Built with Scala 3.5.2" style="-fx-font-size: 13px;"/>
+                    <Label text="JavaFX 22.0.2 for modern UI" style="-fx-font-size: 13px;"/>
+                    <Label text="ScalaFX 22.0.0 for Scala-JavaFX integration" style="-fx-font-size: 13px;"/>
+                    <Label text="SQLite 3.47.1 for local data storage" style="-fx-font-size: 13px;"/>
+                    <Label text="Object-Oriented Programming principles" style="-fx-font-size: 13px;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Scientific calculation details card -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Scientific Calculations" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- Calculation methodologies -->
+                <VBox spacing="10">
+                    <Label text="Weight Forecasting uses:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Mifflin-St Jeor Equation for Basal Metabolic Rate (BMR)"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Activity multipliers for Total Daily Energy Expenditure (TDEE)"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="1 kg body weight equals approximately 7,700 calories"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="WHO BMI classification standards"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Developer and academic project information card -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Developer Information" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- Demonstrated concepts -->
+                <VBox spacing="8">
+                    <Label text="Developed as an Object-Oriented Programming project" style="-fx-font-size: 13px;"/>
+                    <Label text="Demonstrates:" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                    <Label text="MVC Architecture Pattern" style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label text="Database Design and DAO Pattern" style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label text="Inheritance and Polymorphism" style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label text="Functional Programming Concepts" style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label text="Event-Driven Programming" style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Footer / copyright card -->
+            <VBox spacing="10" styleClass="result-card" style="-fx-background-color: #f8f9fa;">
+                <padding><Insets topRightBottomLeft="15"/></padding>
+
+                <Label text="Copyright 2026 NutriTrack. All rights reserved." style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                <Label text="Evan Lo Jen Zhen 23026842 PRG2104 OBJECT-ORIENTED PROGRAMMING." style="-fx-font-size: 11px; -fx-text-fill: #95a5a6; -fx-font-style: italic;"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

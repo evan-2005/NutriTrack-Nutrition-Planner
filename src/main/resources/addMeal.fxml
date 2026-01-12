@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML declaration defining version and encoding -->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.AddMealController"
+      spacing="20"
+      styleClass="dialog-content"
+      stylesheets="@styles.css">
+
+    <!-- Padding around the dialog content -->
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Dialog header -->
+    <Label text="Create New Meal" styleClass="dialog-title">
+        <font>
+            <Font name="System Bold" size="20"/>
+        </font>
+    </Label>
+
+    <!-- Meal Information Section -->
+    <VBox spacing="15">
+        <Label text="Meal Information" styleClass="subsection-title">
+            <font>
+                <Font name="System Bold" size="14"/>
+            </font>
+        </Label>
+
+        <HBox spacing="15">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Meal Name:"/>
+                <TextField fx:id="mealNameField"
+                           promptText="e.g., Breakfast, Lunch, Dinner"
+                           prefWidth="250"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Date:"/>
+                <DatePicker fx:id="mealDatePicker" prefWidth="180"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Food Selection Section -->
+    <VBox spacing="15" VBox.vgrow="ALWAYS">
+
+        <Label text="Add Food Items" styleClass="subsection-title">
+            <font>
+                <Font name="System Bold" size="14"/>
+            </font>
+        </Label>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="foodSearchField"
+                       promptText="Search foods..."
+                       prefWidth="250"
+                       onKeyReleased="#handleFoodSearch"/>
+
+            <ComboBox fx:id="foodCategoryFilter"
+                      prefWidth="150"
+                      promptText="All Categories"
+                      onAction="#filterFoods"/>
+        </HBox>
+
+        <HBox spacing="15" VBox.vgrow="ALWAYS">
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Available Foods:"/>
+                <ListView fx:id="availableFoodsList"
+                          prefHeight="300"
+                          VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <!-- Add / Remove buttons -->
+            <VBox spacing="10" alignment="CENTER" prefWidth="100">
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button text="Add >>"
+                        onAction="#addSelectedFood"
+                        styleClass="small-button"
+                        prefWidth="80"/>
+
+                <!-- FIXED LINE -->
+                <Button text="&lt;&lt; Remove"
+                        onAction="#removeSelectedFood"
+                        styleClass="small-button"
+                        prefWidth="80"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Selected Foods:"/>
+                <ListView fx:id="selectedFoodsList"
+                          prefHeight="300"
+                          VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </HBox>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Nutrition Summary Section -->
+    <VBox spacing="10" styleClass="summary-section">
+
+        <Label text="Meal Summary" styleClass="subsection-title">
+            <font>
+                <Font name="System Bold" size="14"/>
+            </font>
+        </Label>
+
+        <GridPane hgap="30" vgap="10">
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <VBox GridPane.columnIndex="0">
+                <Label text="Total Calories:"/>
+                <Label fx:id="totalCaloriesLabel"
+                       text="0 kcal"
+                       styleClass="summary-value">
+                    <font>
+                        <Font name="System Bold" size="16"/>
+                    </font>
+                </Label>
+            </VBox>
+
+            <VBox GridPane.columnIndex="1">
+                <Label text="Total Protein:"/>
+                <Label fx:id="totalProteinLabel"
+                       text="0g"
+                       styleClass="summary-value">
+                    <font>
+                        <Font name="System Bold" size="16"/>
+                    </font>
+                </Label>
+            </VBox>
+
+            <VBox GridPane.columnIndex="2">
+                <Label text="Total Carbs:"/>
+                <Label fx:id="totalCarbsLabel"
+                       text="0g"
+                       styleClass="summary-value">
+                    <font>
+                        <Font name="System Bold" size="16"/>
+                    </font>
+                </Label>
+            </VBox>
+
+            <VBox GridPane.columnIndex="3">
+                <Label text="Total Fat:"/>
+                <Label fx:id="totalFatLabel"
+                       text="0g"
+                       styleClass="summary-value">
+                    <font>
+                        <Font name="System Bold" size="16"/>
+                    </font>
+                </Label>
+            </VBox>
+        </GridPane>
+    </VBox>
+
+    <!-- Error message -->
+    <Label fx:id="errorLabel"
+           textFill="RED"
+           wrapText="true"/>
+
+    <!-- Action buttons -->
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <Button text="Save Meal"
+                onAction="#handleSaveMeal"
+                styleClass="primary-button"
+                prefWidth="120"/>
+
+        <Button text="Cancel"
+                onAction="#handleCancel"
+                styleClass="secondary-button"
+                prefWidth="120"/>
+    </HBox>
+
+</VBox>

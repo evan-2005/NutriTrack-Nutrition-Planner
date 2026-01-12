@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Root container for the Food Database page -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.FoodController"
+      spacing="20" stylesheets="@styles.css" prefWidth="800" prefHeight="600">
+
+    <!-- Padding around the entire VBox -->
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Header with page title and total food count -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Label text="Food Database" styleClass="page-title">
+            <font><Font name="System Bold" size="24"/></font>
+        </Label>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="foodCountLabel" text="0" styleClass="count-label">
+            <font><Font name="System Bold" size="18"/></font>
+        </Label>
+        <Label text="foods" styleClass="count-label"/>
+    </HBox>
+
+    <!-- Horizontal separator under header -->
+    <Separator/>
+
+    <!-- Search and Filter Section -->
+    <VBox spacing="15">
+        <Label text="Search and Filter" styleClass="section-title">
+            <font><Font name="System Bold" size="14"/></font>
+        </Label>
+
+        <!-- Search text field, category filter dropdown, and clear button -->
+        <HBox spacing="15">
+            <TextField fx:id="searchField" promptText="Search by name..."
+                       onKeyReleased="#handleSearch" HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="categoryComboBox" onAction="#handleCategoryFilter" prefWidth="150"/>
+            <Button text="Clear Filters" onAction="#clearFilters" styleClass="secondary-button"/>
+        </HBox>
+    </VBox>
+
+    <!-- Action Buttons for adding, editing, and deleting foods -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="+ Add Custom Food" onAction="#handleAddFood" styleClass="primary-button"/>
+        <Button text="Edit Selected" onAction="#handleEditFood" styleClass="secondary-button"/>
+        <Button text="Delete Selected" onAction="#handleDeleteFood" styleClass="secondary-button"/>
+    </HBox>
+
+    <!-- Table displaying the food database with columns for each nutrient -->
+    <TableView fx:id="foodsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="foodNameColumn" text="Food Name" prefWidth="200"/>
+            <TableColumn fx:id="foodCategoryColumn" text="Category" prefWidth="120"/>
+            <TableColumn fx:id="foodCaloriesColumn" text="Calories" prefWidth="80"/>
+            <TableColumn fx:id="foodProteinColumn" text="Protein (g)" prefWidth="100"/>
+            <TableColumn fx:id="foodCarbsColumn" text="Carbs (g)" prefWidth="100"/>
+            <TableColumn fx:id="foodFatColumn" text="Fat (g)" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

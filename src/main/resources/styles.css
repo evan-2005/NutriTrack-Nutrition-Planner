@@ -1,0 +1,537 @@
+/*
+ * NutriTrack Application Stylesheet
+ * Top Bar Color: #2c3e50
+ */
+
+.root {
+    -fx-background-color: #f5f5f5; /* Main background color */
+    -fx-font-family: "Segoe UI", Arial, sans-serif; /* Default font */
+    -fx-font-size: 13px; /* Default font size */
+}
+
+/* ============================================================
+   HEADER AND NAVIGATION
+   ============================================================ */
+
+.header {
+    -fx-background-color: white; /* Header background */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2); /* Subtle shadow */
+}
+
+.nav-bar {
+    -fx-background-color: #2c3e50; /* Top nav color */
+    -fx-padding: 15 20 15 20; /* Padding around nav items */
+}
+
+.logo {
+    -fx-text-fill: white; /* Logo text color */
+    -fx-font-size: 22px; /* Logo font size */
+    -fx-font-weight: bold; /* Logo font weight */
+}
+
+.nav-bar Label {
+    -fx-text-fill: #ffffff; /* Nav label color */
+    -fx-font-weight: bold; /* Nav label bold */
+}
+
+/* Tab Bar Styling */
+.tab-bar {
+    -fx-background-color: #34495e; /* Tab bar background */
+    -fx-padding: 0; /* Remove padding */
+}
+
+/* Base tab button styling */
+.tab-button {
+    -fx-background-color: transparent !important; /* Transparent by default */
+    -fx-text-fill: #bdc3c7 !important; /* Light gray text */
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 15 20 15 20; /* Spacing inside tab */
+    -fx-border-width: 0; /* Remove border */
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-cursor: hand; /* Pointer on hover */
+}
+
+.tab-button:hover {
+    -fx-background-color: #2c3e50 !important; /* Hover background */
+    -fx-text-fill: white !important; /* Hover text color */
+}
+
+.tab-button:pressed {
+    -fx-background-color: #1a252f !important; /* Pressed tab color */
+}
+
+/* Active tab styling */
+.tab-button.active-tab,
+.active-tab {
+    -fx-background-color: #3498db !important; /* Highlight color */
+    -fx-text-fill: white !important;
+}
+
+.tab-button.active-tab:hover,
+.active-tab:hover {
+    -fx-background-color: #2980b9 !important; /* Active tab hover */
+    -fx-text-fill: white !important;
+}
+
+/* Dashboard tab overrides */
+#dashboardTab {
+    -fx-background-color: transparent !important; /* Default dashboard tab */
+    -fx-text-fill: #bdc3c7 !important;
+}
+
+#dashboardTab:hover {
+    -fx-background-color: #2c3e50 !important; /* Hover effect */
+    -fx-text-fill: white !important;
+}
+
+#dashboardTab.active-tab {
+    -fx-background-color: #3498db !important; /* Active dashboard tab */
+    -fx-text-fill: white !important;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.primary-button {
+    -fx-background-color: #3498db; /* Main blue button */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 5; /* Rounded corners */
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #2980b9; /* Hover darker blue */
+}
+
+.primary-button:pressed {
+    -fx-background-color: #21618c; /* Pressed state */
+}
+
+.secondary-button {
+    -fx-background-color: #95a5a6; /* Gray button */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #7f8c8d;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: #616a6b;
+}
+
+.danger-button {
+    -fx-background-color: #e74c3c; /* Red button for alerts */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20 10 20;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #c0392b;
+}
+
+.danger-button:pressed {
+    -fx-background-color: #a93226;
+}
+
+.small-button {
+    -fx-background-color: #3498db; /* Small version of primary */
+    -fx-text-fill: white;
+    -fx-padding: 5 15 5 15;
+    -fx-background-radius: 3;
+    -fx-cursor: hand;
+}
+
+.small-button:hover {
+    -fx-background-color: #2980b9;
+}
+
+.logout-button {
+    -fx-background-color: #e74c3c; /* Logout button */
+    -fx-text-fill: white;
+    -fx-padding: 8 15 8 15;
+    -fx-background-radius: 3;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* ============================================================
+   CONTENT AREAS
+   ============================================================ */
+
+.content-scroll {
+    -fx-background-color: transparent; /* Scroll background transparent */
+    -fx-padding: 0;
+}
+
+.content-area {
+    -fx-background-color: #f5f5f5; /* Content background */
+    -fx-padding: 25;
+}
+
+/* ============================================================
+   CARDS AND PANELS
+   ============================================================ */
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8; /* Rounded corners */
+    -fx-padding: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 8, 0, 0, 2); /* Light shadow */
+}
+
+.stat-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 12, 0, 0, 3); /* Hover shadow */
+}
+
+.result-card {
+    -fx-background-color: white;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+/* ============================================================
+   LABELS AND TEXT
+   ============================================================ */
+
+.page-title {
+    -fx-font-size: 24px; /* Large titles */
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.section-title {
+    -fx-font-size: 16px; /* Section headings */
+    -fx-font-weight: bold;
+    -fx-text-fill: #34495e;
+}
+
+.stat-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7f8c8d;
+    -fx-font-weight: bold;
+}
+
+.stat-value {
+    -fx-font-size: 28px; /* Big numbers in stats */
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.stat-goal {
+    -fx-font-size: 12px;
+    -fx-text-fill: #95a5a6;
+}
+
+.result-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6c757d;
+    -fx-font-weight: bold;
+}
+
+.result-value {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.result-detail {
+    -fx-font-size: 11px;
+    -fx-text-fill: #95a5a6;
+    -fx-font-style: italic;
+}
+
+.prediction-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3498db;
+}
+
+.recommendation-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #2c3e50;
+    -fx-line-spacing: 1.5;
+}
+
+.count-label {
+    -fx-font-size: 18px;
+    -fx-text-fill: #3498db;
+}
+
+/* ============================================================
+   FORM CONTROLS
+   ============================================================ */
+
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #dcdde1;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-padding: 8 12 8 12;
+}
+
+.text-field:focused {
+    -fx-border-color: #3498db; /* Focus border highlight */
+    -fx-border-width: 2;
+}
+
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #dcdde1;
+    -fx-border-radius: 4;
+}
+
+.combo-box:focused {
+    -fx-border-color: #3498db;
+}
+
+.date-picker {
+    -fx-background-color: white;
+}
+
+/* ============================================================
+   PROGRESS BARS
+   ============================================================ */
+
+.progress-bar {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 4;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: #3498db; /* Filled part color */
+    -fx-background-radius: 4;
+    -fx-padding: 0.5em;
+}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dcdde1;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+}
+
+.table-view .column-header {
+    -fx-background-color: #5dade2; /* Header color */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10;
+    -fx-font-size: 13px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #5dade2;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: white; /* Even row */
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f8f9fa; /* Odd row color */
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #e3f2fd; /* Hover row */
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #3498db; /* Selected row */
+    -fx-text-fill: white;
+}
+
+/* ============================================================
+   LISTS
+   ============================================================ */
+
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #dcdde1;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+}
+
+.list-cell {
+    -fx-padding: 10;
+}
+
+.list-cell:hover {
+    -fx-background-color: #ecf0f1;
+}
+
+.list-cell:selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+
+/* ============================================================
+   CHARTS
+   ============================================================ */
+
+.chart {
+    -fx-padding: 10;
+    -fx-background-color: white;
+    -fx-border-radius: 5;
+}
+
+.chart-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.chart-legend {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #dee2e6;
+    -fx-border-width: 1;
+    -fx-padding: 5;
+}
+
+.chart-plot-background {
+    -fx-background-color: #ffffff;
+}
+
+.axis {
+    -fx-tick-label-font-size: 10px;
+}
+
+.axis-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* ============================================================
+   STANDARDIZED MACRONUTRIENT CHART COLORS
+   ============================================================ */
+
+.default-color0.chart-bar { -fx-bar-fill: #2ecc71; } /* Protein */
+.default-color0.chart-series-line { -fx-stroke: #2ecc71; }
+.default-color0.chart-line-symbol { -fx-background-color: #2ecc71, white; }
+
+.default-color1.chart-bar { -fx-bar-fill: #f39c12; } /* Carbs */
+.default-color1.chart-series-line { -fx-stroke: #f39c12; }
+.default-color1.chart-line-symbol { -fx-background-color: #f39c12, white; }
+
+.default-color2.chart-bar { -fx-bar-fill: #e74c3c; } /* Fat */
+.default-color2.chart-series-line { -fx-stroke: #e74c3c; }
+.default-color2.chart-line-symbol { -fx-background-color: #e74c3c, white; }
+
+.chart-bar { -fx-bar-fill: #3498db; } /* Default chart bar */
+
+/* ============================================================
+   TAB PANE
+   ============================================================ */
+
+.tab-pane {
+    -fx-background-color: white;
+}
+
+.tab-pane .tab-header-area {
+    -fx-padding: 0;
+}
+
+.tab {
+    -fx-background-color: #ecf0f1;
+    -fx-background-radius: 5 5 0 0;
+}
+
+.tab:selected {
+    -fx-background-color: white;
+}
+
+.tab .tab-label {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
+}
+
+/* ============================================================
+   SCROLL PANE
+   ============================================================ */
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ============================================================
+   SEPARATORS
+   ============================================================ */
+
+.separator {
+    -fx-background-color: #dee2e6;
+}
+
+/* ============================================================
+   RADIO BUTTONS
+   ============================================================ */
+
+.radio-button {
+    -fx-text-fill: #2c3e50;
+}
+
+.radio-button:selected .radio {
+    -fx-background-color: #3498db;
+}
+
+/* ============================================================
+   RESPONSIVE UTILITIES
+   ============================================================ */
+
+.full-width {
+    -fx-pref-width: Infinity;
+    -fx-max-width: Infinity;
+}
+
+.full-height {
+    -fx-pref-height: Infinity;
+    -fx-max-height: Infinity;
+}
+
+/* Scrollpane clean setup */
+.content-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-fit-to-width: true;
+}
+
+.content-scroll .viewport {
+    -fx-background-color: #f5f5f5; /* Match root background */
+}
+
+/* Forces content area to be tall enough */
+.content-area {
+    -fx-min-height: 800px;
+    -fx-padding: 20px;
+}

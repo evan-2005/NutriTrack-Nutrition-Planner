@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!--
+ Root VBox container for the Edit Food dialog
+-->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.EditFoodController"
+      spacing="10" styleClass="dialog-content" stylesheets="@styles.css"
+      prefWidth="450" prefHeight="600">
+
+    <!-- Padding around the VBox content -->
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Dialog Title -->
+    <Label text="Edit Food" styleClass="dialog-title" style="-fx-text-fill: black;">
+        <font>
+            <Font name="System Bold" size="20"/>
+        </font>
+    </Label>
+
+    <!-- Horizontal separator below title -->
+    <Separator/>
+
+    <!-- ScrollPane for main form to allow scrolling if content is long -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: transparent;">
+        <VBox spacing="15" style="-fx-padding: 0 15 0 0;">
+
+            <VBox spacing="15">
+
+                <!-- Food Name Input -->
+                <VBox spacing="5">
+                    <Label text="Food Name:" style="-fx-text-fill: black;"/>
+                    <TextField fx:id="foodNameField" promptText="e.g., Grilled Chicken"/>
+                </VBox>
+
+                <!-- Category Dropdown -->
+                <VBox spacing="5">
+                    <Label text="Category:" style="-fx-text-fill: black;"/>
+                    <ComboBox fx:id="categoryComboBox" maxWidth="Infinity"/>
+                </VBox>
+
+                <!-- Macronutrients Grid: Calories, Protein, Carbs, Fat -->
+                <GridPane hgap="15" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <!-- Calories -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Calories (kcal):" style="-fx-text-fill: black;"/>
+                        <TextField fx:id="caloriesField" promptText="e.g., 165"/>
+                    </VBox>
+
+                    <!-- Protein -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Protein (g):" style="-fx-text-fill: black;"/>
+                        <TextField fx:id="proteinField" promptText="e.g., 31"/>
+                    </VBox>
+
+                    <!-- Carbohydrates -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Carbohydrates (g):" style="-fx-text-fill: black;"/>
+                        <TextField fx:id="carbsField" promptText="e.g., 0"/>
+                    </VBox>
+
+                    <!-- Fat -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Fat (g):" style="-fx-text-fill: black;"/>
+                        <TextField fx:id="fatField" promptText="e.g., 3.6"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- Optional Fields Section -->
+                <Label text="Optional Fields:" styleClass="subsection-title" style="-fx-text-fill: black;">
+                    <font>
+                        <Font name="System Bold" size="12"/>
+                    </font>
+                </Label>
+
+                <!-- Optional nutrients Grid: Fiber and Saturated Fat -->
+                <GridPane hgap="15" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <!-- Fiber -->
+                    <VBox spacing="5" GridPane.columnIndex="0">
+                        <Label text="Fiber (g):" style="-fx-text-fill: black;"/>
+                        <TextField fx:id="fiberField" promptText="e.g., 0"/>
+                    </VBox>
+
+                    <!-- Saturated Fat -->
+                    <VBox spacing="5" GridPane.columnIndex="1">
+                        <Label text="Saturated Fat (g):" style="-fx-text-fill: black;"/>
+                        <TextField fx:id="saturatedFatField" promptText="e.g., 0"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <!-- Label for displaying error messages (in red) -->
+            <Label fx:id="errorLabel" wrapText="true" textFill="red"/>
+        </VBox>
+    </ScrollPane>
+
+    <!-- Horizontal separator before buttons -->
+    <Separator/>
+
+    <!-- Action Buttons: Save and Cancel -->
+    <HBox spacing="15" alignment="CENTER_RIGHT">
+        <!-- Save button triggers handleSaveFood in controller -->
+        <Button text="Save Changes" onAction="#handleSaveFood"
+                styleClass="primary-button" prefWidth="120"/>
+        <!-- Cancel button triggers handleCancel in controller -->
+        <Button text="Cancel" onAction="#handleCancel"
+                styleClass="secondary-button" prefWidth="120"/>
+    </HBox>
+</VBox>

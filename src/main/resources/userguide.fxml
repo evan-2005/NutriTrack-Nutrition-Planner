@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Root container -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.UserGuideController"
+      spacing="20" stylesheets="@styles.css" prefWidth="800" prefHeight="600">
+
+    <!-- Padding for the whole VBox -->
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Header section -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Label text="User Guide" styleClass="page-title">
+            <font><Font name="System Bold" size="24"/></font>
+        </Label>
+    </HBox>
+
+    <!-- Separator between header and content -->
+    <Separator/>
+
+    <!-- Scrollable content area -->
+    <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true">
+        <VBox spacing="25" style="-fx-padding: 10;">
+
+            <!-- ===================== Getting Started ===================== -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Getting Started" styleClass="section-title">
+                    <font><Font name="System Bold" size="18"/></font>
+                </Label>
+
+                <VBox spacing="10">
+                    <Label text="1. First Login" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <Label wrapText="true" text="Create an account or log in with your credentials"
+                           style="-fx-font-size: 13px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="You'll be taken to the Dashboard showing today's nutrition summary"
+                           style="-fx-font-size: 13px; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="2. Set Your Goals" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                    <Label wrapText="true" text="Click the Goals tab in the top navigation"
+                           style="-fx-font-size: 13px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Enter your target calories, protein, carbs, and fat"
+                           style="-fx-font-size: 13px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Click Save Goals to apply your settings"
+                           style="-fx-font-size: 13px; -fx-padding: 0 0 0 20;"/>
+                </VBox>
+            </VBox>
+
+            <!-- ===================== Dashboard Guide ===================== -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Using the Dashboard" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <VBox spacing="10">
+                    <Label wrapText="true" text="The Dashboard is your home screen showing today's nutrition at a glance."
+                           style="-fx-font-size: 13px; -fx-font-style: italic; -fx-text-fill: #555;"/>
+
+                    <Label text="View Today's Progress:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="See calories, protein, carbs, and fat consumed vs. your goals"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Progress bars show how close you are to your daily targets"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Add Meals:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Click Add Meal button on the Dashboard"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Select foods from the database or add custom foods"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Adjust serving sizes as needed"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Click Save Meal to log it"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Change Date:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Use the date picker to view past days"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Click Today button to quickly return to current day"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                </VBox>
+            </VBox>
+
+            <!-- ===================== Meals Guide ===================== -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Managing Meals" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <VBox spacing="10">
+                    <Label text="View All Meals:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Click the Meals tab to see all your logged meals"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Table shows date, name, items, and nutrition totals"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Filter by Date:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Use the date picker to see meals from a specific day"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Click Show All Meals to remove the filter"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Create New Meal:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Click Create New Meal button"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Choose a category (Breakfast, Lunch, Dinner, Snack)"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Add foods by selecting and clicking Add"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Remove foods by selecting and clicking Remove"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                </VBox>
+            </VBox>
+
+            <!-- ===================== Foods Guide ===================== -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Food Database" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <VBox spacing="10">
+                    <Label text="Browse Foods:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Click Foods tab to see all available foods"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Use search box to find specific foods"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Filter by category (Protein, Carbohydrate, Fat)"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Add Custom Foods:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Click Add Custom Food"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Enter name, category, and nutrition values"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Optional: Add fiber and saturated fat details"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Edit or Delete Foods:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Select a food from the table"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Click Edit Selected to modify nutrition values"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Click Delete Selected to remove (only if not used in meals)"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                </VBox>
+            </VBox>
+
+            <!-- ===================== Statistics Guide ===================== -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Statistics and Analytics" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <VBox spacing="10">
+                    <Label text="View Nutrition Trends:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Click Statistics tab to see your nutrition data visualized"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Choose time period: Last 7 Days, 30 Days, or 90 Days"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Chart Tabs:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Daily Calories: Bar chart of calorie intake over time"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Macronutrients: Compare protein, carbs, and fat intake (Green = Protein, Orange = Carbs, Red = Fat)"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Trends: Line chart showing moving average of calories"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                </VBox>
+            </VBox>
+
+            <!-- ===================== Forecasting Guide ===================== -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Weight Forecasting" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <VBox spacing="10">
+                    <Label text="Calculate Weight Predictions:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="Click Forecasting tab"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Enter your current weight, goal weight, and height"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Select your age, gender, and activity level"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Click Calculate Forecast to see predictions"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+
+                    <Label text="Understanding Results:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label wrapText="true" text="BMI: Body Mass Index classification (Underweight, Normal, Overweight, Obese)"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="TDEE: Total Daily Energy Expenditure (calories to maintain weight)"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Surplus or Deficit: Difference between intake and needs"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Weight Predictions: Expected weight at 1 and 3 months"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                    <Label wrapText="true" text="Time to Goal: Estimated time to reach your target weight"
+                           style="-fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+                </VBox>
+            </VBox>
+
+            <!-- ===================== Tips & Tricks ===================== -->
+            <VBox spacing="15" styleClass="result-card" style="-fx-background-color: #e8f5e9;">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Tips and Tricks" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <VBox spacing="8">
+                    <Label text="Log meals immediately after eating for better accuracy"
+                           style="-fx-font-size: 13px;"/>
+                    <Label text="Use the search function in Foods to quickly find items"
+                           style="-fx-font-size: 13px;"/>
+                    <Label text="Check Statistics weekly to identify eating patterns"
+                           style="-fx-font-size: 13px;"/>
+                    <Label text="Update your goals as you progress toward your targets"
+                           style="-fx-font-size: 13px;"/>
+                    <Label text="Save frequently eaten foods as custom items for quick logging"
+                           style="-fx-font-size: 13px;"/>
+                    <Label text="Aim for gradual weight change (0.5-1 kg per week) for sustainability"
+                           style="-fx-font-size: 13px;"/>
+                </VBox>
+            </VBox>
+
+            <!-- ===================== Support Section ===================== -->
+            <VBox spacing="10" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="15"/></padding>
+
+                <Label text="Need Help?" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <Label wrapText="true" text="If you encounter any issues or have questions, check the About page for more information about the application."
+                       style="-fx-font-size: 12px; -fx-text-fill: #555;"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

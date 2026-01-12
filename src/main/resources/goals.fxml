@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Root container for the Nutrition Goals page -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.GoalController"
+      spacing="20" stylesheets="@styles.css" prefWidth="800" prefHeight="600">
+
+    <!-- Padding around the entire VBox -->
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Header with page title -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Label text="Nutrition Goals" styleClass="page-title">
+            <font><Font name="System Bold" size="24"/></font>
+        </Label>
+    </HBox>
+
+    <!-- Separator below header -->
+    <Separator/>
+
+    <!-- Scrollable content area -->
+    <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true" style="-fx-background-color: transparent;">
+        <VBox spacing="20" style="-fx-padding: 10;">
+
+            <!-- Current Goals Section -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="Your Current Goals" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- Grid displaying current nutrient goals -->
+                <GridPane hgap="30" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <!-- Daily Calorie Goal -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Daily Calorie Goal:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="currentCaloriesLabel" text="Not set" style="-fx-font-size: 20px; -fx-text-fill: #3498db;">
+                            <font><Font name="System Bold" size="20"/></font>
+                        </Label>
+                    </VBox>
+
+                    <!-- Daily Protein Goal -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Daily Protein Goal:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="currentProteinLabel" text="Not set" style="-fx-font-size: 20px; -fx-text-fill: #2ecc71;">
+                            <font><Font name="System Bold" size="20"/></font>
+                        </Label>
+                    </VBox>
+
+                    <!-- Daily Carbs Goal -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Daily Carbs Goal:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="currentCarbsLabel" text="Not set" style="-fx-font-size: 20px; -fx-text-fill: #f39c12;">
+                            <font><Font name="System Bold" size="20"/></font>
+                        </Label>
+                    </VBox>
+
+                    <!-- Daily Fat Goal -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Daily Fat Goal:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="currentFatLabel" text="Not set" style="-fx-font-size: 20px; -fx-text-fill: #e74c3c;">
+                            <font><Font name="System Bold" size="20"/></font>
+                        </Label>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <!-- Separator before update section -->
+            <Separator/>
+
+            <!-- Update Goals Section -->
+            <VBox spacing="20">
+                <Label text="Update Your Goals" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- Grid for entering new nutrient goals -->
+                <GridPane hgap="20" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <!-- Target Calories input -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Target Calories (kcal/day):"/>
+                        <TextField fx:id="caloriesField" promptText="e.g., 2000"/>
+                    </VBox>
+
+                    <!-- Target Protein input -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Target Protein (g/day):"/>
+                        <TextField fx:id="proteinField" promptText="e.g., 150"/>
+                    </VBox>
+
+                    <!-- Target Carbs input -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Target Carbs (g/day):"/>
+                        <TextField fx:id="carbsField" promptText="e.g., 250"/>
+                    </VBox>
+
+                    <!-- Target Fat input -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Target Fat (g/day):"/>
+                        <TextField fx:id="fatField" promptText="e.g., 65"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- Buttons for saving or resetting goals -->
+                <HBox spacing="15">
+                    <Button text="Save Goals" onAction="#handleSaveGoal" styleClass="primary-button" prefWidth="120"/>
+                    <Button text="Reset" onAction="#handleReset" styleClass="secondary-button"/>
+                </HBox>
+
+                <!-- Message label for confirmation or error messages -->
+                <Label fx:id="messageLabel" wrapText="true" style="-fx-text-fill: #27ae60;"/>
+            </VBox>
+
+            <!-- Quick Tips Section -->
+            <VBox spacing="15" styleClass="result-card" style="-fx-background-color: #e8f5e9;">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <Label text="💡 Quick Tips" styleClass="section-title">
+                    <font><Font name="System Bold" size="14"/></font>
+                </Label>
+
+                <!-- Individual tip labels -->
+                <Label wrapText="true" text="• For weight loss: Create a 500 kcal daily deficit (lose ~0.5 kg/week)" style="-fx-font-size: 12px;"/>
+                <Label wrapText="true" text="• For muscle gain: Aim for 1.6-2.2g protein per kg body weight" style="-fx-font-size: 12px;"/>
+                <Label wrapText="true" text="• Balanced diet: 40% carbs, 30% protein, 30% fat" style="-fx-font-size: 12px;"/>
+                <Label wrapText="true" text="• Use the Forecasting tab to calculate your personalized TDEE" style="-fx-font-size: 12px;"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

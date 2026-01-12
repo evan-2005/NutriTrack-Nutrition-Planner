@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML declaration defining version and character encoding -->
+
+<!-- JavaFX imports for layout, controls, text, images, and shapes -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.Circle?>
+
+<!--
+ Root container for the Dashboard view.
+ Uses JavaFX 17 namespace and is controlled by DashboardController.
+-->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.DashboardController"
+      styleClass="root" stylesheets="@styles.css">
+
+    <!-- ================= Header Section ================= -->
+    <HBox styleClass="header" spacing="0" alignment="CENTER_LEFT">
+        <!-- Header padding -->
+        <padding>
+            <Insets top="0" right="0" bottom="0" left="0"/>
+        </padding>
+
+        <!-- Navigation bar inside header -->
+        <HBox spacing="20" styleClass="nav-bar" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+
+            <!-- Application logo container with shadow effect -->
+            <StackPane style="-fx-background-color: transparent; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 0, 2);">
+                <!-- Circular white background -->
+                <Circle radius="22.5" fill="WHITE"/>
+                <!-- Logo image clipped into a circle -->
+                <ImageView fitWidth="45" fitHeight="45" preserveRatio="true">
+                    <image>
+                        <Image url="@NutriTrack (1).png"/>
+                    </image>
+                    <clip>
+                        <Circle centerX="22.5" centerY="22.5" radius="22.5"/>
+                    </clip>
+                </ImageView>
+            </StackPane>
+
+            <!-- Application name -->
+            <Label text="NutriTrack" styleClass="logo">
+                <font><Font name="System Bold" size="22"/></font>
+            </Label>
+
+            <!-- Spacer to push elements to the right -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Welcome message displaying logged-in user -->
+            <Label fx:id="welcomeLabel" text="Welcome, User!">
+                <font><Font name="System Bold" size="14"/></font>
+            </Label>
+
+            <!-- Logout button -->
+            <Button text="Logout" onAction="#handleLogout" styleClass="logout-button"/>
+        </HBox>
+    </HBox>
+
+    <!-- ================= Tab Navigation Bar ================= -->
+    <HBox spacing="0" styleClass="tab-bar">
+        <!-- Each button switches dashboard content via controller handlers -->
+        <Button fx:id="dashboardTab" text="Dashboard" onAction="#showDashboard"
+                prefWidth="110" styleClass="tab-button,active-tab"/>
+        <Button fx:id="mealsTab" text="Meals" onAction="#showMeals"
+                prefWidth="110" styleClass="tab-button"/>
+        <Button fx:id="foodsTab" text="Foods" onAction="#showFoods"
+                prefWidth="110" styleClass="tab-button"/>
+        <Button fx:id="goalsTab" text="Goals" onAction="#showGoals"
+                prefWidth="110" styleClass="tab-button"/>
+        <Button fx:id="statisticsTab" text="Statistics" onAction="#showStatistics"
+                prefWidth="110" styleClass="tab-button"/>
+        <Button fx:id="forecastingTab" text="Forecasting" onAction="#showForecasting"
+                prefWidth="110" styleClass="tab-button"/>
+        <Button fx:id="accountTab" text="Account" onAction="#showAccount"
+                prefWidth="110" styleClass="tab-button"/>
+        <Button fx:id="guideTab" text="User Guide" onAction="#showGuide"
+                prefWidth="110" styleClass="tab-button"/>
+        <Button fx:id="aboutTab" text="About" onAction="#showAbout"
+                prefWidth="110" styleClass="tab-button"/>
+    </HBox>
+
+    <!-- ================= Main Content Area ================= -->
+    <VBox fx:id="contentArea" VBox.vgrow="ALWAYS">
+
+        <!-- Scrollable dashboard content -->
+        <ScrollPane fx:id="dashboardContent" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="content-scroll">
+            <VBox spacing="20" styleClass="content-area">
+
+                <!-- Date selector and Add Meal action -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Select Date:" styleClass="section-title">
+                        <font><Font name="System Bold" size="14"/></font>
+                    </Label>
+                    <DatePicker fx:id="datePicker"/>
+                    <Button text="Today" onAction="#selectToday" styleClass="secondary-button"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="+ Add Meal" onAction="#handleAddMeal" styleClass="primary-button"/>
+                </HBox>
+
+                <!-- Divider -->
+                <Separator/>
+
+                <!-- ================= Nutrition Statistics ================= -->
+                <GridPane hgap="20" vgap="20">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25"/>
+                    </columnConstraints>
+
+                    <!-- Calories card -->
+                    <VBox spacing="10" styleClass="stat-card" GridPane.columnIndex="0">
+                        <padding><Insets topRightBottomLeft="20"/></padding>
+                        <Label text="Calories" styleClass="stat-label"/>
+                        <HBox spacing="5" alignment="BASELINE_LEFT">
+                            <Label fx:id="caloriesLabel" styleClass="stat-value" text="0"/>
+                            <Label fx:id="caloriesGoalLabel" styleClass="stat-goal" text="/ 2000 kcal"/>
+                        </HBox>
+                        <ProgressBar fx:id="caloriesProgress" progress="0.0"
+                                     prefWidth="200" prefHeight="15"
+                                     styleClass="progress-bar, calories-progress"/>
+                    </VBox>
+
+                    <!-- Protein card -->
+                    <VBox spacing="10" styleClass="stat-card" GridPane.columnIndex="1">
+                        <padding><Insets topRightBottomLeft="20"/></padding>
+                        <Label text="Protein" styleClass="stat-label"/>
+                        <HBox spacing="5" alignment="BASELINE_LEFT">
+                            <Label fx:id="proteinLabel" styleClass="stat-value" text="0g"/>
+                            <Label fx:id="proteinGoalLabel" styleClass="stat-goal" text="/ 150g"/>
+                        </HBox>
+                        <ProgressBar fx:id="proteinProgress" progress="0.0"
+                                     prefWidth="200" prefHeight="15"
+                                     styleClass="progress-bar, protein-progress"/>
+                    </VBox>
+
+                    <!-- Carbohydrates card -->
+                    <VBox spacing="10" styleClass="stat-card" GridPane.columnIndex="2">
+                        <padding><Insets topRightBottomLeft="20"/></padding>
+                        <Label text="Carbohydrates" styleClass="stat-label"/>
+                        <HBox spacing="5" alignment="BASELINE_LEFT">
+                            <Label fx:id="carbsLabel" styleClass="stat-value" text="0g"/>
+                            <Label fx:id="carbsGoalLabel" styleClass="stat-goal" text="/ 250g"/>
+                        </HBox>
+                        <ProgressBar fx:id="carbsProgress" progress="0.0"
+                                     prefWidth="200" prefHeight="15"
+                                     styleClass="progress-bar, carbs-progress"/>
+                    </VBox>
+
+                    <!-- Fat card -->
+                    <VBox spacing="10" styleClass="stat-card" GridPane.columnIndex="3">
+                        <padding><Insets topRightBottomLeft="20"/></padding>
+                        <Label text="Fat" styleClass="stat-label"/>
+                        <HBox spacing="5" alignment="BASELINE_LEFT">
+                            <Label fx:id="fatLabel" styleClass="stat-value" text="0g"/>
+                            <Label fx:id="fatGoalLabel" styleClass="stat-goal" text="/ 65g"/>
+                        </HBox>
+                        <ProgressBar fx:id="fatProgress" progress="0.0"
+                                     prefWidth="200" prefHeight="15"
+                                     styleClass="progress-bar, fat-progress"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- Divider -->
+                <Separator/>
+
+                <!-- ================= Meals List ================= -->
+                <VBox spacing="15">
+                    <Label text="Meals" styleClass="section-title">
+                        <font><Font name="System Bold" size="16"/></font>
+                    </Label>
+
+                    <!-- List of meals for the selected date -->
+                    <ListView fx:id="todayMealsList" prefHeight="250" styleClass="list-view"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+
+    </VBox>
+
+</VBox>

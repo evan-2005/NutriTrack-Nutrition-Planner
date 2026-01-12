@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Scrollable container for the Statistics page -->
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.StatisticsController"
+            style="-fx-background-color: transparent;">
+
+    <!-- Main vertical layout -->
+    <VBox spacing="20" stylesheets="@styles.css" prefWidth="900">
+
+        <!-- Padding around the VBox -->
+        <padding>
+            <Insets top="20" right="20" bottom="20" left="20"/>
+        </padding>
+
+        <!-- Page Header -->
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <Label text="Statistics" styleClass="page-title">
+                <font><Font name="System Bold" size="24"/></font>
+            </Label>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Time Period Selection -->
+        <VBox spacing="10">
+            <Label text="Select Time Period:" styleClass="section-title">
+                <font><Font name="System Bold" size="14"/></font>
+            </Label>
+
+            <HBox spacing="15">
+                <!-- Radio buttons for time period selection -->
+                <RadioButton text="Last 7 Days" selected="true">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="periodToggleGroup"/>
+                    </toggleGroup>
+                </RadioButton>
+                <RadioButton text="Last 30 Days" toggleGroup="$periodToggleGroup"/>
+                <RadioButton text="Last 90 Days (Weekly)" toggleGroup="$periodToggleGroup"/>
+            </HBox>
+        </VBox>
+
+        <Separator/>
+
+        <!-- Summary Statistic Cards -->
+        <GridPane hgap="20" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <!-- Average Calories Card -->
+            <VBox spacing="5" styleClass="stat-card" GridPane.columnIndex="0">
+                <padding><Insets topRightBottomLeft="15"/></padding>
+                <Label text="Average Calories" styleClass="stat-label"/>
+                <Label fx:id="avgCaloriesLabel" styleClass="stat-value" text="0"/>
+            </VBox>
+
+            <!-- Average Protein Card -->
+            <VBox spacing="5" styleClass="stat-card" GridPane.columnIndex="1">
+                <padding><Insets topRightBottomLeft="15"/></padding>
+                <Label text="Average Protein" styleClass="stat-label"/>
+                <Label fx:id="avgProteinLabel" styleClass="stat-value" text="0g"/>
+            </VBox>
+
+            <!-- Average Carbs Card -->
+            <VBox spacing="5" styleClass="stat-card" GridPane.columnIndex="2">
+                <padding><Insets topRightBottomLeft="15"/></padding>
+                <Label text="Average Carbs" styleClass="stat-label"/>
+                <Label fx:id="avgCarbsLabel" styleClass="stat-value" text="0g"/>
+            </VBox>
+
+            <!-- Average Fat Card -->
+            <VBox spacing="5" styleClass="stat-card" GridPane.columnIndex="3">
+                <padding><Insets topRightBottomLeft="15"/></padding>
+                <Label text="Average Fat" styleClass="stat-label"/>
+                <Label fx:id="avgFatLabel" styleClass="stat-value" text="0g"/>
+            </VBox>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- TabPane containing charts -->
+        <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE" prefHeight="550" minHeight="550">
+
+            <!-- Daily Calories Tab -->
+            <Tab text="Daily Calories">
+                <VBox spacing="10" style="-fx-padding: 15;">
+                    <Label text="Daily Calorie Intake" styleClass="section-title">
+                        <font><Font name="System Bold" size="14"/></font>
+                    </Label>
+                    <!-- Bar chart for daily calories -->
+                    <BarChart fx:id="caloriesChart" VBox.vgrow="ALWAYS" legendVisible="false"
+                              prefHeight="470" minHeight="470" animated="false">
+                        <xAxis>
+                            <CategoryAxis label="Date" side="BOTTOM"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Calories (kcal)" side="LEFT" autoRanging="false"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+            </Tab>
+
+            <!-- Macronutrients Tab -->
+            <Tab text="Macronutrients">
+                <VBox spacing="8" style="-fx-padding: 15;">
+                    <Label text="Macronutrient Distribution" styleClass="section-title">
+                        <font><Font name="System Bold" size="14"/></font>
+                    </Label>
+
+                    <!-- Legend for macronutrients -->
+                    <HBox spacing="20" alignment="CENTER" style="-fx-padding: 5 10 5 10; -fx-background-color: #f8f9fa; -fx-background-radius: 3;">
+                        <HBox spacing="5" alignment="CENTER_LEFT">
+                            <Label text="●" style="-fx-font-size: 16px; -fx-text-fill: #2ecc71;"/>
+                            <Label text="Protein" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                        </HBox>
+                        <HBox spacing="5" alignment="CENTER_LEFT">
+                            <Label text="●" style="-fx-font-size: 16px; -fx-text-fill: #f39c12;"/>
+                            <Label text="Carbs" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                        </HBox>
+                        <HBox spacing="5" alignment="CENTER_LEFT">
+                            <Label text="●" style="-fx-font-size: 16px; -fx-text-fill: #e74c3c;"/>
+                            <Label text="Fat" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                        </HBox>
+                    </HBox>
+
+                    <!-- Bar chart for macronutrient intake -->
+                    <BarChart fx:id="macrosChart" VBox.vgrow="ALWAYS" legendVisible="false"
+                              prefHeight="435" minHeight="435" animated="false">
+                        <xAxis>
+                            <CategoryAxis label="Date" side="BOTTOM"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Grams (g)" side="LEFT" autoRanging="true"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+            </Tab>
+
+            <!-- Trends Tab -->
+            <Tab text="Trends">
+                <VBox spacing="10" style="-fx-padding: 15;">
+                    <Label text="Calorie Trend (Moving Average)" styleClass="section-title">
+                        <font><Font name="System Bold" size="14"/></font>
+                    </Label>
+                    <!-- Line chart showing calorie trend -->
+                    <LineChart fx:id="trendsChart" VBox.vgrow="ALWAYS" legendVisible="false"
+                               prefHeight="470" minHeight="470" animated="false">
+                        <xAxis>
+                            <CategoryAxis label="Date" side="BOTTOM"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Calories (kcal)" side="LEFT" autoRanging="false"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML declaration specifying version and character encoding -->
+
+<!-- JavaFX imports for layout containers, controls, and text -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!--
+ Root ScrollPane container for the Add Food form.
+ - Enables vertical scrolling
+ - Fits content to available width
+ - Binds to AddFoodController for form logic and validation
+-->
+<ScrollPane fitToWidth="true" prefHeight="550" prefWidth="450"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.AddFoodController">
+
+    <!--
+     Main vertical layout holding all form elements.
+     Uses shared stylesheet and consistent spacing.
+    -->
+    <VBox spacing="15" styleClass="content-area" stylesheets="@styles.css">
+
+        <!-- Padding around the entire form content -->
+        <padding>
+            <Insets bottom="25" left="25" right="25" top="25" />
+        </padding>
+
+        <!-- Page title -->
+        <Label styleClass="page-title" text="Add New Food" />
+
+        <!-- Visual separator below the title -->
+        <Separator />
+
+        <!--
+         GridPane for structured form layout.
+         Left column: field labels
+         Right column: input controls
+        -->
+        <GridPane hgap="15" vgap="12">
+
+            <!-- Column size configuration -->
+            <columnConstraints>
+                <ColumnConstraints minWidth="100" prefWidth="120" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <!-- Food name input -->
+            <Label text="Food Name:" GridPane.rowIndex="0" />
+            <TextField fx:id="nameField"
+                       promptText="e.g., Grilled Chicken"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="0" />
+
+            <!-- Food category selection -->
+            <Label text="Category:" GridPane.rowIndex="1" />
+            <ComboBox fx:id="categoryComboBox"
+                      maxWidth="Infinity"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="1" />
+
+            <!-- Calorie input -->
+            <Label text="Calories (kcal):" GridPane.rowIndex="2" />
+            <TextField fx:id="caloriesField"
+                       promptText="0.0"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="2" />
+
+            <!-- Protein input -->
+            <Label text="Protein (g):" GridPane.rowIndex="3" />
+            <TextField fx:id="proteinField"
+                       promptText="0.0"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="3" />
+
+            <!-- Carbohydrate input -->
+            <Label text="Carbohydrates (g):" GridPane.rowIndex="4" />
+            <TextField fx:id="carbsField"
+                       promptText="0.0"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="4" />
+
+            <!-- Fat input -->
+            <Label text="Fat (g):" GridPane.rowIndex="5" />
+            <TextField fx:id="fatField"
+                       promptText="0.0"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="5" />
+
+            <!-- Fiber input -->
+            <Label text="Fiber (g):" GridPane.rowIndex="6" />
+            <TextField fx:id="fiberField"
+                       promptText="0.0"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="6" />
+
+            <!-- Saturated fat input -->
+            <Label text="Saturated Fat (g):" GridPane.rowIndex="7" />
+            <TextField fx:id="saturatedFatField"
+                       promptText="0.0"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="7" />
+        </GridPane>
+
+        <!--
+         Error message label.
+         Used to display validation or input errors to the user.
+        -->
+        <Label fx:id="errorLabel" wrapText="true" />
+
+        <!--
+         Action buttons container.
+         Right-aligned for standard form UX.
+        -->
+        <HBox alignment="CENTER_RIGHT" spacing="15">
+
+            <!-- Cancel button triggers form dismissal -->
+            <Button onAction="#handleCancel"
+                    styleClass="secondary-button"
+                    text="Cancel" />
+
+            <!-- Save button triggers food persistence logic -->
+            <Button onAction="#handleSave"
+                    styleClass="primary-button"
+                    text="Save Food" />
+        </HBox>
+
+    </VBox>
+</ScrollPane>

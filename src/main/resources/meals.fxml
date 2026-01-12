@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Root container for the Meal History page -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.MealController"
+      spacing="20" stylesheets="@styles.css" prefWidth="900" prefHeight="700">
+
+    <!-- Padding around the entire VBox -->
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Page header -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Label text="Meal History" styleClass="page-title">
+            <font><Font name="System Bold" size="24"/></font>
+        </Label>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Filter and action buttons -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <Label text="Filter by Date:">
+            <font><Font name="System Bold" size="13"/></font>
+        </Label>
+
+        <!-- Date picker for filtering meals -->
+        <DatePicker fx:id="filterDatePicker" promptText="Select date"/>
+
+        <!-- Buttons for filtering and managing meals -->
+        <Button text="Filter" onAction="#handleFilterByDate" styleClass="secondary-button"/>
+        <Button text="Show All Meals" onAction="#handleShowAllMeals" styleClass="secondary-button"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Create New Meal" onAction="#handleCreateMeal" styleClass="primary-button"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Scrollable area for the meal table -->
+    <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true" style="-fx-background-color: transparent;">
+        <VBox spacing="20" style="-fx-padding: 10;">
+
+            <!-- Table displaying meal history -->
+            <TableView fx:id="mealsTable" prefHeight="400">
+                <columns>
+                    <TableColumn text="Date" prefWidth="120" fx:id="dateColumn"/>
+                    <TableColumn text="Meal Name" prefWidth="180" fx:id="nameColumn"/>
+                    <TableColumn text="Items" prefWidth="80" fx:id="itemsColumn"/>
+                    <TableColumn text="Calories" prefWidth="100" fx:id="caloriesColumn"/>
+                    <TableColumn text="Protein (g)" prefWidth="100" fx:id="proteinColumn"/>
+                    <TableColumn text="Carbs (g)" prefWidth="100" fx:id="carbsColumn"/>
+                    <TableColumn text="Fat (g)" prefWidth="100" fx:id="fatColumn"/>
+                </columns>
+            </TableView>
+
+            <!-- Footer showing total meal count -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="mealCountLabel" text="Total Meals: 0" styleClass="count-label"/>
+            </HBox>
+        </VBox>
+    </ScrollPane>
+
+</VBox>

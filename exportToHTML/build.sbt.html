@@ -1,0 +1,38 @@
+<html>
+<head>
+<title>build.sbt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #6aab73;}
+.s2 { color: #bcbec4;}
+.s3 { color: #cf8e6d;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+build.sbt</font>
+</center></td></tr></table>
+<pre><span class="s0">name := </span><span class="s1">&quot;SmartIrrigation&quot;</span>
+
+<span class="s0">version := </span><span class="s1">&quot;0.1&quot;</span>
+
+<span class="s0">scalaVersion := </span><span class="s1">&quot;3.3.4&quot;</span>
+
+<span class="s0">libraryDependencies ++= Seq</span><span class="s2">(</span>
+  <span class="s1">&quot;org.scalafx&quot; </span><span class="s0">%% </span><span class="s1">&quot;scalafx&quot; </span><span class="s0">% </span><span class="s1">&quot;21.0.0-R32&quot;</span><span class="s2">,</span>
+  <span class="s1">&quot;org.openjfx&quot; </span><span class="s0">% </span><span class="s1">&quot;javafx-controls&quot; </span><span class="s0">% </span><span class="s1">&quot;21.0.4&quot;</span><span class="s2">,</span>
+  <span class="s1">&quot;org.openjfx&quot; </span><span class="s0">% </span><span class="s1">&quot;javafx-fxml&quot; </span><span class="s0">% </span><span class="s1">&quot;21.0.4&quot;</span>
+<span class="s2">)</span>
+
+<span class="s0">fork := </span><span class="s3">true</span>
+
+<span class="s0">javaOptions ++= Seq</span><span class="s2">(</span>
+  <span class="s1">&quot;--add-opens=javafx.graphics/javafx.scene=ALL-UNNAMED&quot;</span><span class="s2">,</span>
+  <span class="s1">&quot;--add-opens=javafx.base/javafx.beans=ALL-UNNAMED&quot;</span>
+<span class="s2">)</span>
+</pre>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- XML declaration defining version and character encoding -->
+
+<!-- JavaFX imports for layout management, UI controls, and text/font styling -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!--
+ Root container for the Account page.
+ - Uses JavaFX 17 namespace
+ - Binds to AccountController
+ - Applies shared stylesheet (styles.css)
+ - Sets default spacing and preferred window size
+-->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.AccountController"
+      spacing="20" stylesheets="@styles.css" prefWidth="800" prefHeight="600">
+
+    <!-- Global padding applied to the entire page -->
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!--
+     Header section
+     Displays the page title for the Account view
+    -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Label text="My Account" styleClass="page-title">
+            <!-- Bold font styling for page title -->
+            <font><Font name="System Bold" size="24"/></font>
+        </Label>
+    </HBox>
+
+    <!-- Horizontal divider separating header from content -->
+    <Separator/>
+
+    <!--
+     Scrollable container to support smaller screens
+     Content expands vertically as needed
+    -->
+    <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true">
+
+        <!-- Main vertical layout for all account-related sections -->
+        <VBox spacing="25" style="-fx-padding: 10;">
+
+            <!--
+             Profile Information Card
+             Displays static account details retrieved from the system
+            -->
+            <VBox spacing="15" styleClass="result-card">
+                <!-- Internal padding for card -->
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <!-- Card title -->
+                <Label text="Profile Information" styleClass="section-title">
+                    <font><Font name="System Bold" size="18"/></font>
+                </Label>
+
+                <!-- Grid layout for label-value pairs -->
+                <GridPane hgap="20" vgap="15">
+                    <!-- Column width configuration -->
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="30"/>
+                        <ColumnConstraints percentWidth="70"/>
+                    </columnConstraints>
+
+                    <!-- Username field -->
+                    <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                           style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label fx:id="usernameLabel" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                           style="-fx-font-size: 13px;"/>
+
+                    <!-- Email field -->
+                    <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                           style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label fx:id="emailLabel" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                           style="-fx-font-size: 13px;"/>
+
+                    <!-- Account type field -->
+                    <Label text="Account Type:" GridPane.columnIndex="0" GridPane.rowIndex="2"
+                           style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label fx:id="accountTypeLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                           style="-fx-font-size: 13px;"/>
+
+                    <!-- Membership start date field -->
+                    <Label text="Member Since:" GridPane.columnIndex="0" GridPane.rowIndex="3"
+                           style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                    <Label fx:id="memberSinceLabel" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                           style="-fx-font-size: 13px;"/>
+                </GridPane>
+            </VBox>
+
+            <!--
+             Current Nutrition Goals Card
+             Shows the user's active daily nutrition targets
+            -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <!-- Card title -->
+                <Label text="Current Nutrition Goals" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- Grid layout for goal metrics -->
+                <GridPane hgap="30" vgap="15">
+                    <!-- Two-column layout -->
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <!-- Daily calorie goal -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Daily Calorie Goal:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        <Label fx:id="calorieGoalLabel" style="-fx-font-size: 20px; -fx-text-fill: #3498db;">
+                            <font><Font name="System Bold" size="20"/></font>
+                        </Label>
+                    </VBox>
+
+                    <!-- Daily protein goal -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Daily Protein Goal:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        <Label fx:id="proteinGoalLabel" style="-fx-font-size: 20px; -fx-text-fill: #2ecc71;">
+                            <font><Font name="System Bold" size="20"/></font>
+                        </Label>
+                    </VBox>
+
+                    <!-- Daily carbohydrate goal -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Daily Carbs Goal:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        <Label fx:id="carbsGoalLabel" style="-fx-font-size: 20px; -fx-text-fill: #f39c12;">
+                            <font><Font name="System Bold" size="20"/></font>
+                        </Label>
+                    </VBox>
+
+                    <!-- Daily fat goal -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Daily Fat Goal:" style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+                        <Label fx:id="fatGoalLabel" style="-fx-font-size: 20px; -fx-text-fill: #e74c3c;">
+                            <font><Font name="System Bold" size="20"/></font>
+                        </Label>
+                    </VBox>
+                </GridPane>
+
+                <!-- Action button to modify nutrition goals -->
+                <HBox spacing="10">
+                    <Button text="Update Goals" onAction="#handleUpdateGoals" styleClass="primary-button"/>
+                </HBox>
+            </VBox>
+
+            <!--
+             Activity Statistics Summary Card
+             Displays usage metrics and engagement indicators
+            -->
+            <VBox spacing="15" styleClass="result-card">
+                <padding><Insets topRightBottomLeft="20"/></padding>
+
+                <!-- Card title -->
+                <Label text="Your Activity Summary" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- Grid layout for statistics -->
+                <GridPane hgap="20" vgap="12">
+                    <!-- Three-column layout -->
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="33"/>
+                        <ColumnConstraints percentWidth="33"/>
+                        <ColumnConstraints percentWidth="34"/>
+                    </columnConstraints>
+
+                    <!-- Total meals logged -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Total Meals Logged:" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="totalMealsLabel"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    </VBox>
+
+                    <!-- Custom foods added -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Custom Foods Added:" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="customFoodsLabel"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    </VBox>
+
+                    <!-- Days active -->
+                    <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <Label text="Days Active:" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="daysActiveLabel"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    </VBox>
+
+                    <!-- Average daily calories over the last 30 days -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="3">
+                        <Label text="Avg Daily Calories (Last 30 Days):"
+                               style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="avgCaloriesLabel"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <!--
+             Footer section
+             Provides user guidance and help reference
+            -->
+            <VBox spacing="10" style="-fx-alignment: center;">
+                <Label text="Need help? Check the User Guide tab for assistance."
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-font-style: italic;"/>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+</VBox>

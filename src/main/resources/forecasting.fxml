@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Root container for the Weight Forecasting page -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.ForecastingController"
+      spacing="20" stylesheets="@styles.css" prefWidth="800" prefHeight="700">
+
+    <!-- Padding around the entire VBox -->
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- Header with page title -->
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <Label text="Weight Forecasting" styleClass="page-title">
+            <font><Font name="System Bold" size="24"/></font>
+        </Label>
+    </HBox>
+
+    <!-- Horizontal separator under header -->
+    <Separator/>
+
+    <!-- Scrollable content area for inputs and results -->
+    <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true" style="-fx-background-color: transparent;">
+        <VBox spacing="25" style="-fx-padding: 10;">
+
+            <!-- User Information Section -->
+            <VBox spacing="20">
+                <Label text="Your Information" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- Grid layout for input fields -->
+                <GridPane hgap="20" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <!-- Current Weight input -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Current Weight (kg):"/>
+                        <TextField fx:id="currentWeightField" promptText="e.g., 70"/>
+                    </VBox>
+
+                    <!-- Goal Weight input -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Goal Weight (kg):"/>
+                        <TextField fx:id="goalWeightField" promptText="e.g., 65"/>
+                    </VBox>
+
+                    <!-- Height input -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Height (cm):"/>
+                        <TextField fx:id="heightField" promptText="e.g., 170"/>
+                    </VBox>
+
+                    <!-- Activity Level dropdown -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Activity Level:"/>
+                        <ComboBox fx:id="activityLevelComboBox" prefWidth="300"/>
+                    </VBox>
+
+                    <!-- Age input -->
+                    <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                        <Label text="Age:"/>
+                        <TextField fx:id="ageField" promptText="e.g., 25"/>
+                    </VBox>
+
+                    <!-- Gender dropdown -->
+                    <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <Label text="Gender:"/>
+                        <ComboBox fx:id="genderComboBox" prefWidth="300"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- Button to calculate forecast -->
+                <HBox spacing="15">
+                    <Button text="Calculate Forecast" onAction="#calculateForecast" styleClass="primary-button" prefWidth="150"/>
+                </HBox>
+
+                <!-- Error label for validation messages -->
+                <Label fx:id="errorLabel" textFill="RED" wrapText="true"/>
+            </VBox>
+
+            <!-- Separator before results -->
+            <Separator/>
+
+            <!-- Results Section, initially hidden -->
+            <VBox spacing="20" fx:id="resultsSection" visible="false">
+                <Label text="Your Results" styleClass="section-title">
+                    <font><Font name="System Bold" size="16"/></font>
+                </Label>
+
+                <!-- Grid for main results like BMI and calories -->
+                <GridPane hgap="30" vgap="15" styleClass="result-card">
+                    <padding><Insets topRightBottomLeft="20"/></padding>
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <!-- Current BMI and category -->
+                    <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Current BMI:" styleClass="result-label"/>
+                        <Label fx:id="currentBMILabel" styleClass="result-value">
+                            <font><Font name="System Bold" size="18"/></font>
+                        </Label>
+                        <Label fx:id="bmiCategoryLabel" styleClass="result-detail"/>
+                    </VBox>
+
+                    <!-- Daily Calorie Need -->
+                    <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Daily Calorie Need:" styleClass="result-label"/>
+                        <Label fx:id="dailyCalorieNeedLabel" styleClass="result-value">
+                            <font><Font name="System Bold" size="18"/></font>
+                        </Label>
+                        <Label fx:id="calorieDetailLabel" styleClass="result-detail"/>
+                    </VBox>
+
+                    <!-- Average Daily Intake -->
+                    <VBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Average Daily Intake:" styleClass="result-label"/>
+                        <Label fx:id="avgIntakeLabel" styleClass="result-value">
+                            <font><Font name="System Bold" size="18"/></font>
+                        </Label>
+                        <Label fx:id="intakeDetailLabel" styleClass="result-detail"/>
+                    </VBox>
+
+                    <!-- Daily Surplus/Deficit -->
+                    <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Daily Surplus/Deficit:" styleClass="result-label"/>
+                        <Label fx:id="surplusDeficitLabel" styleClass="result-value">
+                            <font><Font name="System Bold" size="18"/></font>
+                        </Label>
+                        <Label fx:id="surplusDeficitDetailLabel" styleClass="result-detail"/>
+                    </VBox>
+                </GridPane>
+
+                <!-- Weight Change Predictions Section -->
+                <VBox spacing="15" styleClass="result-card">
+                    <padding><Insets topRightBottomLeft="20"/></padding>
+
+                    <Label text="Weight Change Predictions" styleClass="section-title">
+                        <font><Font name="System Bold" size="14"/></font>
+                    </Label>
+
+                    <!-- Grid for time-based weight predictions -->
+                    <GridPane hgap="20" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="33"/>
+                            <ColumnConstraints percentWidth="33"/>
+                            <ColumnConstraints percentWidth="34"/>
+                        </columnConstraints>
+
+                        <!-- 1 Month Prediction -->
+                        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="In 1 Month:" styleClass="result-label"/>
+                            <Label fx:id="oneMonthLabel" styleClass="prediction-value">
+                                <font><Font name="System Bold" size="16"/></font>
+                            </Label>
+                        </VBox>
+
+                        <!-- 3 Months Prediction -->
+                        <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="In 3 Months:" styleClass="result-label"/>
+                            <Label fx:id="threeMonthsLabel" styleClass="prediction-value">
+                                <font><Font name="System Bold" size="16"/></font>
+                            </Label>
+                        </VBox>
+
+                        <!-- Goal Weight Result -->
+                        <VBox spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="Goal Weight:" styleClass="result-label"/>
+                            <Label fx:id="goalWeightResultLabel" styleClass="prediction-value">
+                                <font><Font name="System Bold" size="16"/></font>
+                            </Label>
+                        </VBox>
+
+                        <!-- Time to Goal -->
+                        <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="3">
+                            <Label text="Time to Goal:" styleClass="result-label"/>
+                            <Label fx:id="timeToGoalLabel" styleClass="prediction-value">
+                                <font><Font name="System Bold" size="16"/></font>
+                            </Label>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <!-- Recommendations Section -->
+                <VBox spacing="10" styleClass="result-card">
+                    <padding><Insets topRightBottomLeft="20"/></padding>
+                    <Label text="Recommendations" styleClass="section-title">
+                        <font><Font name="System Bold" size="14"/></font>
+                    </Label>
+                    <Label fx:id="recommendationLabel" wrapText="true" styleClass="recommendation-text"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

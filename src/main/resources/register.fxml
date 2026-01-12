@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Root container for the Registration page -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.RegisterController"
+      alignment="CENTER" spacing="20" styleClass="root"
+      stylesheets="@styles.css">
+
+    <!-- Padding around the entire VBox -->
+    <padding>
+        <Insets top="40" right="50" bottom="40" left="50"/>
+    </padding>
+
+    <!-- Page Title -->
+    <Label text="Create Account" styleClass="title">
+        <font>
+            <Font name="System Bold" size="28"/>
+        </font>
+    </Label>
+
+    <!-- Subtitle/Description -->
+    <Label text="Join NutriTrack to start your wellness journey" styleClass="subtitle">
+        <font>
+            <Font size="13"/>
+        </font>
+    </Label>
+
+    <Region VBox.vgrow="SOMETIMES" minHeight="15"/>
+
+    <!-- Registration Form -->
+    <VBox spacing="15" alignment="CENTER" maxWidth="350">
+
+        <!-- Username Input -->
+        <VBox spacing="5">
+            <Label text="Username:"/>
+            <TextField fx:id="usernameField" promptText="Choose a username" prefWidth="300"/>
+        </VBox>
+
+        <!-- Email Input -->
+        <VBox spacing="5">
+            <Label text="Email:"/>
+            <TextField fx:id="emailField" promptText="Enter your email" prefWidth="300"/>
+        </VBox>
+
+        <!-- Password Input -->
+        <VBox spacing="5">
+            <Label text="Password:"/>
+            <PasswordField fx:id="passwordField" promptText="Create a password" prefWidth="300"/>
+        </VBox>
+
+        <!-- Confirm Password Input -->
+        <VBox spacing="5">
+            <Label text="Confirm Password:"/>
+            <PasswordField fx:id="confirmPasswordField" promptText="Re-enter password" prefWidth="300"/>
+        </VBox>
+
+        <!-- Message Label for error/success messages -->
+        <Label fx:id="messageLabel" wrapText="true" maxWidth="300"/>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="Register" onAction="#handleRegister"
+                    styleClass="primary-button" prefWidth="140"/>
+            <Button text="Back to Login" onAction="#handleBackToLogin"
+                    styleClass="secondary-button" prefWidth="140"/>
+        </HBox>
+    </VBox>
+
+    <!-- Spacer to push content upward if needed -->
+    <Region VBox.vgrow="ALWAYS"/>
+</VBox>

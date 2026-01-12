@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<!-- Root container for the Login page -->
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.LoginController"
+      alignment="CENTER" spacing="20" styleClass="root"
+      stylesheets="@styles.css">
+
+    <!-- Padding around the entire VBox -->
+    <padding>
+        <Insets top="50" right="50" bottom="50" left="50"/>
+    </padding>
+
+    <!-- Main App Title -->
+    <Label text="NutriTrack" styleClass="title">
+        <font>
+            <Font name="System Bold" size="36"/>
+        </font>
+    </Label>
+
+    <!-- Subtitle or tagline -->
+    <Label text="Your Personal Nutrition Companion" styleClass="subtitle">
+        <font>
+            <Font size="14"/>
+        </font>
+    </Label>
+
+    <!-- Spacer to add flexible vertical space -->
+    <Region VBox.vgrow="SOMETIMES" minHeight="20"/>
+
+    <!-- Login Form Container -->
+    <VBox spacing="15" alignment="CENTER" maxWidth="350">
+
+        <!-- Login form title -->
+        <Label text="Login" styleClass="form-title">
+            <font>
+                <Font name="System Bold" size="20"/>
+            </font>
+        </Label>
+
+        <!-- Username input field -->
+        <VBox spacing="5">
+            <Label text="Username:"/>
+            <TextField fx:id="usernameField" promptText="Enter username" prefWidth="300"/>
+        </VBox>
+
+        <!-- Password input field -->
+        <VBox spacing="5">
+            <Label text="Password:"/>
+            <PasswordField fx:id="passwordField" promptText="Enter password" prefWidth="300"/>
+        </VBox>
+
+        <!-- Label to show login errors -->
+        <Label fx:id="errorLabel" textFill="RED" wrapText="true" maxWidth="300"/>
+
+        <!-- Buttons for Login and Register actions -->
+        <HBox spacing="10" alignment="CENTER">
+            <Button fx:id="loginButton" text="Login" onAction="#handleLogin"
+                    styleClass="primary-button" prefWidth="140"/>
+            <Button text="Register" onAction="#handleRegister"
+                    styleClass="secondary-button" prefWidth="140"/>
+        </HBox>
+    </VBox>
+
+    <!-- Flexible spacer to push footer to the bottom -->
+    <Region VBox.vgrow="ALWAYS"/>
+
+    <!-- Footer -->
+    <Label text="SDG 3: Good Health and Well-being" styleClass="footer">
+        <font>
+            <Font size="11"/>
+        </font>
+    </Label>
+</VBox>
